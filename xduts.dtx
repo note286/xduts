@@ -5232,7 +5232,7 @@ literate        = {\$}{{\textcolor{purple3}{\$}}}{1}
         \cs_if_exist:NT \thealgorithm
           {
             \floatplacement { algorithm } { tbp }
-            \cs_set:Npn \thealgorithm { \thechapter . \arabic { algorithm } }
+            \cs_set:Npn \thealgorithm { \thechapter - \arabic { algorithm } }
 %    \end{macrocode}
 % \end{macro}
 % \begin{macro}{\renewenvironment}
@@ -5270,7 +5270,7 @@ literate        = {\$}{{\textcolor{purple3}{\$}}}{1}
       {
         \cs_if_exist:NT \thealgocf
           {
-            \cs_set:Npn \thealgocf { \thechapter . \arabic { algocf } }
+            \cs_set:Npn \thealgocf { \thechapter - \arabic { algocf } }
 %    \end{macrocode}
 % \end{macro}
 % \begin{macro}{\renewenvironment}
@@ -6946,7 +6946,7 @@ literate        = {\$}{{\textcolor{purple3}{\$}}}{1}
 %    \begin{macrocode}
     \@@_n_chapter_head_toc:nn
       { 摘要 }
-      { \@@_sf_family: \mdseries 摘 { \quad } 要 }
+      { \@@_sf_family: \mdseries 摘要 }
     \@@_lang_switch:nn { } { \@@_add_zh_toc:nn { chapter } { 摘要 } }
     \group_begin:
       \dim_set:Nn \parindent { 2 \ccwd }
@@ -6962,7 +6962,7 @@ literate        = {\$}{{\textcolor{purple3}{\$}}}{1}
       \dim_set:Nn \baselineskip { 20pt }
       \skip_vertical:n { 20pt }
       \@@_typeout_keywords:nNn
-        { \textbf { 关键词 } ： } { \l_@@_keywords_zh_clist } { ， }
+        { \textbf { 关{~}键{~}词 } ： } { \l_@@_keywords_zh_clist } { ， }
     \group_end:
     \cleardoublepage
   }
@@ -6998,7 +6998,7 @@ literate        = {\$}{{\textcolor{purple3}{\$}}}{1}
       \dim_set:Nn \baselineskip { 20pt }
       \skip_vertical:n { 20pt }
       \@@_typeout_keywords:nNn
-        { \textbf { Keywords } ： } { \l_@@_keywords_en_clist } { ,~ }
+        { \textbf { Keywords } :~ } { \l_@@_keywords_en_clist } { ,~ }
     \group_end:
     \cleardoublepage
   }
@@ -7453,8 +7453,8 @@ literate        = {\$}{{\textcolor{purple3}{\$}}}{1}
       {
         \setcounter { tocdepth } { 2 }
         \@@_n_chapter_head:nn
-          { \@@_lang_switch:nn { 目录            } { Contents } }
-          { \@@_lang_switch:nn { 目 { \quad } 录 } { Contents } }
+          { \@@_lang_switch:nn { 目录 } { Contents } }
+          { \@@_lang_switch:nn { 目录 } { Contents } }
         \@starttoc { toc }
         \cleardoublepage
 %    \end{macrocode}
@@ -7729,8 +7729,8 @@ literate        = {\$}{{\textcolor{purple3}{\$}}}{1}
     \bool_if:NF \l_@@_rm_ack_bool
       {
         \@@_n_chapter_head_toc:nn
-          { \@@_lang_switch:nn { 致谢            } { Acknowledgements } }
-          { \@@_lang_switch:nn { 致 { \quad } 谢 } { Acknowledgements } }
+          { \@@_lang_switch:nn { 致谢 } { Acknowledgements } }
+          { \@@_lang_switch:nn { 致谢 } { Acknowledgements } }
         \@@_lang_switch:nn { } { \@@_add_zh_toc:nn { chapter } { 致谢 } }
         \group_begin:
           \dim_set:Nn \parindent { 2 \ccwd }
