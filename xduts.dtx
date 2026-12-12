@@ -1,7 +1,7 @@
 % \iffalse
 %<*driver>
 \ProvidesFile{xduts.dtx}
-[2025/05/04 v6.2.9.0 Xidian University TeX Suite]
+[2026/12/12 v6.2.9.1 Xidian University TeX Suite]
 %</driver>
 %<class|sty>\NeedsTeXFormat{LaTeX2e}
 %<class|sty>\RequirePackage{expl3}
@@ -9,7 +9,7 @@
 %<xduugtp>\ProvidesExplClass{xduugtp}
 %<xdupgthesis>\ProvidesExplClass{xdupgthesis}
 %<xduugthesis>\ProvidesExplClass{xduugthesis}
-%<class|sty>  {2025/05/04}{6.2.9.0}
+%<class|sty>  {2026/12/12}{6.2.9.1}
 %<xdufont>  {Xidian University Font package}
 %<xduugtp>  {Xidian University Undergraduate Thesis Proposal class}
 %<xdupgthesis>  {Xidian University Postgraduate Thesis document class}
@@ -5805,6 +5805,7 @@ literate        = {\$}{{\textcolor{purple3}{\$}}}{1}
 % \changes{v2.2.4.0}{2022/06/24}{修改参考文献\bibtex{}标签右对齐}
 % \changes{v2.2.5.0}{2022/06/24}{修改\bibtex{}和\pkgx{biblatex}字体配置方式}
 % \changes{v2.7.1.0}{2022/06/26}{修改\pkgx{biblatex}中斜杠字符字体族}
+% \changes{v6.2.9.1}{2026/12/12}{兼容gbt7714 3.x：\tnx{parencite}仅在未定义时定义，更新bib样式名}
 % 参考文献。
 %    \begin{macrocode}
 \PassOptionsToPackage { sort&compress       } { gbt7714  }
@@ -5814,12 +5815,15 @@ literate        = {\$}{{\textcolor{purple3}{\$}}}{1}
     \tl_if_eq:NnTF \l_@@_bib_tool_tl { bibtex }
       {
         \RequirePackage { gbt7714 }
-        \bibliographystyle { gbt7714-numerical }
+        \bibliographystyle { gbt7714-numeric }
         \cs_set:Npn \@biblabel #1 { \hfill [ #1 ] }
         \cs_set:Npn \bibsection { }
         \dim_set:Nn \bibsep { 0pt }
-        \NewDocumentCommand \parencite { m }
-          { \group_begin: \citestyle { numbers } \cite { #1 } \group_end: }
+        \cs_if_exist:NF \parencite
+          {
+            \NewDocumentCommand \parencite { m }
+              { \group_begin: \citestyle { numbers } \cite { #1 } \group_end: }
+          }
       }
       {
         \PassOptionsToPackage { \l_@@_biblatex_option_tl } { biblatex }
